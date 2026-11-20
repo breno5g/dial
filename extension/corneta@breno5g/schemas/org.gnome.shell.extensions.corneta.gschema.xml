@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.corneta" path="/org/gnome/shell/extensions/corneta/">
+    <key name="app-volume-up" type="as">
+      <default><![CDATA[['<Super>XF86AudioRaiseVolume']]]></default>
+      <summary>Raise the focused app's volume</summary>
+    </key>
+    <key name="app-volume-down" type="as">
+      <default><![CDATA[['<Super>XF86AudioLowerVolume']]]></default>
+      <summary>Lower the focused app's volume</summary>
+    </key>
+    <key name="app-volume-mute" type="as">
+      <default><![CDATA[['<Super>XF86AudioMute']]]></default>
+      <summary>Mute or unmute the focused app</summary>
+    </key>
+  </schema>
+</schemalist>

@@ -1,0 +1,17 @@
+/* Sizes only, so light and dark themes keep working. */
+
+/* The slider under an app's name, starting at the name's left edge. */
+.corneta-slider {
+    padding: 6px 6px 6px 0;
+}
+
+/* Fixed width so every slider in the list ends at the same place. */
+.corneta-percent {
+    min-width: 3em;
+    text-align: right;
+}
+
+/* The app icon is the mute button: no extra padding around the 32px icon. */
+.background-app-item .corneta-mute {
+    padding: 0;
+}
