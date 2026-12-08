@@ -148,7 +148,7 @@ async function main() {
     await shot('10-osd-not-playing', 'full');
 
     // The real key, end to end: nothing has focus, so it says nothing is playing.
-    const keyboard = Clutter.get_default_backend().get_default_seat().create_virtual_device(Clutter.InputDeviceType.KEYBOARD_DEVICE);
+    const keyboard = global.stage.context.get_backend().get_default_seat().create_virtual_device(Clutter.InputDeviceType.KEYBOARD_DEVICE);
     for (const [key, state] of [[Clutter.KEY_Super_L, 1], [Clutter.KEY_AudioRaiseVolume, 1], [Clutter.KEY_AudioRaiseVolume, 0], [Clutter.KEY_Super_L, 0]]) {
         keyboard.notify_keyval(GLib.get_monotonic_time(), key, state ? Clutter.KeyState.PRESSED : Clutter.KeyState.RELEASED);
         await sleep(60);

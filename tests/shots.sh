@@ -18,11 +18,18 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
+real_enabled=$(gsettings get org.gnome.shell enabled-extensions)
+
 glib-compile-schemas "$schemas"
 mkdir -p "$root/tests/shots"
 rm -f "$root/tests/shots"/*.png
-timeout 180 dbus-run-session -- env GSETTINGS_BACKEND=memory DIAL_ROOT="$root" \
+# The env wraps the bus, not the Shell: services it starts (dconf above all) inherit the bus's environment.
+env GSETTINGS_BACKEND=memory DIAL_ROOT="$root" timeout 180 dbus-run-session -- \
     gnome-shell --headless --no-x11 --virtual-monitor 1366x1100 \
     --automation-script="$root/tests/shots.js" > "$root/tests/shots/shell.log" 2>&1 || true
 
 grep -E 'SHOTS|JS ERROR|Dial[: ]|dial@' "$root/tests/shots/shell.log" || true
+if [ "$(gsettings get org.gnome.shell enabled-extensions)" != "$real_enabled" ]; then
+    echo "The test changed the real session's enabled extensions! Was: $real_enabled" >&2
+    exit 2
+fi
