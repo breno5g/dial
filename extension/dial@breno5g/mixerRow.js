@@ -10,6 +10,7 @@ import {ensureActorVisibleInScrollView} from 'resource:///org/gnome/shell/misc/a
 import {QuickSettingsItem} from 'resource:///org/gnome/shell/ui/quickSettings.js';
 
 import {AppItem} from './appItem.js';
+import {Owl} from './owl.js';
 import {KINDS, isCancelled, loadRows, moveRow} from './sound.js';
 
 const REFRESH_DELAY_MS = 150;
@@ -106,6 +107,8 @@ class MixerRow extends QuickSettingsItem {
         listSection.actor.add_child(this._scroll);
         this.menu.addMenuItem(listSection);
         this._empty = new PopupMenu.PopupMenuItem('No apps are using sound', {reactive: false});
+        // The family owl, asleep, beside the empty row; it goes away with the row.
+        this._empty.insert_child_below(new Owl({mood: 'nap'}), this._empty.label);
         this.menu.addMenuItem(this._empty);
         this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
         this.menu.addSettingsAction('Sound Settings', 'gnome-sound-panel.desktop');
