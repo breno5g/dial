@@ -1,3 +1,5 @@
+<img src="docs/icon.svg" width="96" alt="">
+
 # Dial
 
 A per-app sound mixer in GNOME's Quick Settings, like EarTrumpet on Windows.
