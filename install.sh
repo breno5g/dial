@@ -3,7 +3,7 @@
 # without copying. Safe to run again.
 set -eu
 repo=$(cd "$(dirname "$0")" && pwd)
-ext=corneta@breno5g
+ext=dial@breno5g
 ext_dir="${XDG_DATA_HOME:-$HOME/.local/share}/gnome-shell/extensions"
 
 if ! command -v pactl >/dev/null; then

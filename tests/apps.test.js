@@ -2,7 +2,7 @@
 import System from 'system';
 import {
     appForPid, groupRows, identify, listArgs, moveArgs, parseFlatpakIds, parsePpid, parseStreams, percent, stepVolume,
-} from '../extension/corneta@breno5g/apps.js';
+} from '../extension/dial@breno5g/apps.js';
 
 let failed = 0;
 function test(name, fn) {

@@ -1,13 +1,14 @@
-# DESIGN.md · Corneta
+# DESIGN.md · Dial
 
 > If this file and the code disagree, the code wins until the person decides. Note the conflict under Open questions.
 
 ## Product
 
-A GNOME Shell extension that puts a per-app sound mixer in Quick Settings, like
-EarTrumpet on Windows. It exists so changing one app's sound no longer means
-opening Settings. Main job: press Super+S, open "apps using sound", and change
-an app's volume, mute it, or send it to another device.
+Dial, part of the Graticule app family, is a GNOME Shell extension that puts a
+per-app sound mixer in Quick Settings, like EarTrumpet on Windows. It exists so
+changing one app's sound no longer means opening Settings. Main job: press
+Super+S, open "apps using sound", and change an app's volume, mute it, or send
+it to another device.
 
 Version 1:
 
@@ -143,6 +144,9 @@ only, never colours, so light and dark keep working (see the Decisions log).
 - 2026-11-20 — Flatpak apps are found through PipeWire's client tag
   (`pipewire.access.portal.app_id`), since their PID is the sandbox's — Discord
   showed up as "discord".
+- 2026-12-08 — Renamed Corneta → Dial, as part of the Graticule app family (see
+  ~/Development/projects/design-system/DESIGN.md). UUID dial@breno5g, schema
+  org.gnome.shell.extensions.dial.
 
 ## Open questions
 

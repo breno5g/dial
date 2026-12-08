@@ -9,9 +9,9 @@ import {ExtensionType} from 'resource:///org/gnome/shell/misc/extensionUtils.js'
 
 Gio._promisify(Gio.Subprocess.prototype, 'communicate_utf8_async');
 
-const ROOT = GLib.getenv('CORNETA_ROOT');
+const ROOT = GLib.getenv('DIAL_ROOT');
 const OUT = `${ROOT}/tests/shots`;
-const UUID = 'corneta@breno5g';
+const UUID = 'dial@breno5g';
 const NORM = 65536;
 
 const say = (...a) => console.log('SHOTS', ...a);
@@ -42,13 +42,13 @@ function stream({name, binary, icon, target, volume = 1, record = false}) {
     return launcher.spawnv(['pacat', record ? '--record' : '--playback', `--device=${target}`,
         `--volume=${Math.round(volume * NORM)}`,
         `--property=application.name=${name}`, `--property=application.process.binary=${binary}`,
-        `--property=application.id=corneta.test.${binary}`, '--property=corneta.test=1',
+        `--property=application.id=dial.test.${binary}`, '--property=dial.test=1',
         ...(icon ? [`--property=application.icon_name=${icon}`] : [])]);
 }
 
 const quickSettings = () => Main.panel.statusArea.quickSettings;
-const corneta = () => Main.extensionManager.lookup(UUID).stateObj;
-const mixer = () => corneta()._mixer;
+const dial = () => Main.extensionManager.lookup(UUID).stateObj;
+const mixer = () => dial()._mixer;
 const slider = (name, kind = 'playback') =>
     [...mixer()._items.values()].find(s => s.row.name === name && s.row.kind === kind);
 const app = id => Shell.AppSystem.get_default().lookup_app(id);
@@ -94,19 +94,19 @@ async function main() {
     await sleep(800);
     say('extension state', ext.state, ext.error);
 
-    await device('corneta_test_speakers', 'Speakers');
-    await device('corneta_test_sony', 'Sony WH-1000XM4');
-    await device('corneta_test_mic', 'Built-in microphone', 'Audio/Source/Virtual');
+    await device('dial_test_speakers', 'Speakers');
+    await device('dial_test_sony', 'Sony WH-1000XM4');
+    await device('dial_test_mic', 'Built-in microphone', 'Audio/Source/Virtual');
     const main = [
-        stream({name: 'Firefox', binary: 'firefox', target: 'corneta_test_speakers', volume: 0.8}),
-        stream({name: 'Firefox', binary: 'firefox', target: 'corneta_test_speakers', volume: 0.8}),
-        stream({name: 'Firefox', binary: 'firefox', target: 'corneta_test_speakers', volume: 0.8}),
-        stream({name: 'Discord', binary: 'discord', icon: 'discord', target: 'corneta_test_speakers', volume: 0.55}),
+        stream({name: 'Firefox', binary: 'firefox', target: 'dial_test_speakers', volume: 0.8}),
+        stream({name: 'Firefox', binary: 'firefox', target: 'dial_test_speakers', volume: 0.8}),
+        stream({name: 'Firefox', binary: 'firefox', target: 'dial_test_speakers', volume: 0.8}),
+        stream({name: 'Discord', binary: 'discord', icon: 'discord', target: 'dial_test_speakers', volume: 0.55}),
         // pacat only takes ASCII in properties; real apps send UTF-8.
-        stream({name: 'Counter-Strike 2 - Steam Runtime (Proton Experimental)', binary: 'cs2', target: 'corneta_test_speakers', volume: 0.35}),
-        stream({name: 'Spotify', binary: 'spotify', icon: 'spotify-client', target: 'corneta_test_sony', volume: 1.2}),
+        stream({name: 'Counter-Strike 2 - Steam Runtime (Proton Experimental)', binary: 'cs2', target: 'dial_test_speakers', volume: 0.35}),
+        stream({name: 'Spotify', binary: 'spotify', icon: 'spotify-client', target: 'dial_test_sony', volume: 1.2}),
     ];
-    const discordMic = stream({name: 'Discord', binary: 'discord', icon: 'discord', target: 'corneta_test_mic', record: true});
+    const discordMic = stream({name: 'Discord', binary: 'discord', icon: 'discord', target: 'dial_test_mic', record: true});
     await sleep(1500);
 
     await openPanel();
@@ -130,7 +130,7 @@ async function main() {
 
     const extra = ['Telegram', 'Slack', 'VLC media player', 'Steam', 'OBS Studio', 'Zoom Workplace', 'Rhythmbox',
         'A Very Long Application Name That Keeps Going Past The Width Of The Panel (2026 Edition)']
-        .map((name, i) => stream({name, binary: `extra${i}`, target: 'corneta_test_speakers', volume: 0.1 * (i + 2)}));
+        .map((name, i) => stream({name, binary: `extra${i}`, target: 'dial_test_speakers', volume: 0.1 * (i + 2)}));
     await sleep(1500);
     await shot('04-many');
     mixer().menu.close(false);
@@ -139,12 +139,12 @@ async function main() {
     closeAll();
 
     // Shortcuts, with the app passed in: no window has focus in a headless shell.
-    corneta()._changeFocusedApp(1, app('firefox.desktop'));
+    dial()._changeFocusedApp(1, app('firefox.desktop'));
     await shot('08-osd-volume', 'full');
-    corneta()._changeFocusedApp(0, app('firefox.desktop'));
+    dial()._changeFocusedApp(0, app('firefox.desktop'));
     await shot('09-osd-muted', 'full');
-    corneta()._changeFocusedApp(0, app('firefox.desktop'));
-    corneta()._changeFocusedApp(1, app('org.gnome.Nautilus.desktop'));
+    dial()._changeFocusedApp(0, app('firefox.desktop'));
+    dial()._changeFocusedApp(1, app('org.gnome.Nautilus.desktop'));
     await shot('10-osd-not-playing', 'full');
 
     // The real key, end to end: nothing has focus, so it says nothing is playing.
@@ -156,14 +156,14 @@ async function main() {
     await shot('11-osd-from-key', 'full');
 
     // A device that disappears between opening the menu and clicking it.
-    await device('corneta_test_tv', 'LG TV');
+    await device('dial_test_tv', 'LG TV');
     await sleep(800);
     await openMixer();
     mixer()._expand(slider('Spotify'));
     await sleep(500);
     const tvItem = slider('Spotify')._devices.get_children().find(i => i.label?.text?.includes('LG TV'));
     say('tv item found', !!tvItem);
-    await exec(['sh', '-c', 'pactl unload-module $(pactl list short modules | grep corneta_test_tv | cut -f1)']);
+    await exec(['sh', '-c', 'pactl unload-module $(pactl list short modules | grep dial_test_tv | cut -f1)']);
     tvItem?.emit('activate', Clutter.get_current_event());
     await sleep(1500);
     await shot('07-move-failed', 'full');
@@ -201,7 +201,7 @@ async function main() {
             Gio.SettingsSchemaSource.get_default(), false);
         new Gio.Settings({settings_schema: schemas.lookup('org.gnome.shell.extensions.quick-settings-tweaks', true)})
             .set_boolean('toggles-layout-enabled', true);
-        const spotify = stream({name: 'Spotify', binary: 'spotify', icon: 'spotify-client', target: 'corneta_test_sony'});
+        const spotify = stream({name: 'Spotify', binary: 'spotify', icon: 'spotify-client', target: 'dial_test_sony'});
         manager.enableExtension(qst.uuid);
         await sleep(2000);
         await openPanel();

@@ -1,4 +1,4 @@
-// Corneta: a per-app sound mixer in Quick Settings, and shortcuts for the focused app's volume.
+// Dial: a per-app sound mixer in Quick Settings, and shortcuts for the focused app's volume.
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Meta from 'gi://Meta';
@@ -21,7 +21,7 @@ function volumeStep() {
     return schema ? new Gio.Settings({settings_schema: schema}).get_int('volume-step') / 100 : 0.06;
 }
 
-export default class CornetaExtension extends Extension {
+export default class DialExtension extends Extension {
     enable() {
         this._settings = this.getSettings();
         this._placeId = 0;

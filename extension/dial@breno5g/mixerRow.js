@@ -130,10 +130,10 @@ class MixerRow extends QuickSettingsItem {
     _loadFailed(e) {
         if (isCancelled(e))
             return;
-        console.error(`Corneta: couldn't list the sound streams: ${e.message}`);
+        console.error(`Dial: couldn't list the sound streams: ${e.message}`);
         if (!this._warned) {
             this._warned = true;
-            Main.notifyError("Corneta couldn't list the apps using sound", e.message);
+            Main.notifyError("Dial couldn't list the apps using sound", e.message);
         }
     }
 

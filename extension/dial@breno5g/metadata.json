@@ -1,10 +1,10 @@
 {
-  "uuid": "corneta@breno5g",
-  "name": "Corneta",
+  "uuid": "dial@breno5g",
+  "name": "Dial",
   "description": "A per-app sound mixer in Quick Settings: volume, mute and device for each app playing or recording, and shortcuts for the focused app",
   "shell-version": [
     "50"
   ],
-  "settings-schema": "org.gnome.shell.extensions.corneta",
-  "url": "https://github.com/breno5g/corneta"
+  "settings-schema": "org.gnome.shell.extensions.dial",
+  "url": "https://github.com/breno5g/dial"
 }

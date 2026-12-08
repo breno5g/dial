@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
-  <schema id="org.gnome.shell.extensions.corneta" path="/org/gnome/shell/extensions/corneta/">
+  <schema id="org.gnome.shell.extensions.dial" path="/org/gnome/shell/extensions/dial/">
     <key name="app-volume-up" type="as">
       <default><![CDATA[['<Super>XF86AudioRaiseVolume']]]></default>
       <summary>Raise the focused app's volume</summary>

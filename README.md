@@ -1,4 +1,4 @@
-# Corneta
+# Dial
 
 A per-app sound mixer in GNOME's Quick Settings, like EarTrumpet on Windows.
 Press Super+S and click "4 Apps Using Sound" at the bottom, next to GNOME's
@@ -27,8 +27,8 @@ to change its volume, and click ▾ next to it to pick a device.
 ## Install
 
 ```sh
-git clone https://github.com/breno5g/corneta
-cd corneta
+git clone https://github.com/breno5g/dial
+cd dial
 ./install.sh
 ```
 
@@ -42,15 +42,15 @@ up twice. `install.sh` prints the command when it's on.
 ## Change the shortcuts
 
 ```sh
-dir=~/.local/share/gnome-shell/extensions/corneta@breno5g/schemas
-GSETTINGS_SCHEMA_DIR=$dir gsettings set org.gnome.shell.extensions.corneta app-volume-up "['<Super><Alt>Page_Up']"
+dir=~/.local/share/gnome-shell/extensions/dial@breno5g/schemas
+GSETTINGS_SCHEMA_DIR=$dir gsettings set org.gnome.shell.extensions.dial app-volume-up "['<Super><Alt>Page_Up']"
 ```
 
 The keys are `app-volume-up`, `app-volume-down` and `app-volume-mute`.
 
 ## Develop
 
-| File in `extension/corneta@breno5g/` | What it does |
+| File in `extension/dial@breno5g/` | What it does |
 |---|---|
 | `extension.js` | Enables and disables the extension: puts the row in Quick Settings and handles the shortcuts |
 | `mixerRow.js` | The "4 Apps Using Sound" row and its submenu: the list, its order, its height, moving an app |

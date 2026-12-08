@@ -102,7 +102,7 @@ class AppItem extends St.BoxLayout {
 
     _buildMuteButton() {
         this._icon = new St.Icon({style_class: 'popup-menu-icon'});
-        this._mute = new St.Button({child: this._icon, style_class: 'icon-button flat corneta-mute', can_focus: true,
+        this._mute = new St.Button({child: this._icon, style_class: 'icon-button flat dial-mute', can_focus: true,
             y_align: Clutter.ActorAlign.CENTER});
         this._mute.connect('clicked', () => this.setMuted(!this.muted));
         return this._mute;
@@ -123,9 +123,9 @@ class AppItem extends St.BoxLayout {
             this.setLevel(this.slider.value);
             this._percent.text = percent(this.slider.value);
         });
-        this._percent = new St.Label({style_class: 'corneta-percent', y_align: Clutter.ActorAlign.CENTER});
+        this._percent = new St.Label({style_class: 'dial-percent', y_align: Clutter.ActorAlign.CENTER});
         const volume = new St.BoxLayout({x_expand: true});
-        volume.add_child(new St.Bin({child: this.slider, x_expand: true, style_class: 'corneta-slider'}));
+        volume.add_child(new St.Bin({child: this.slider, x_expand: true, style_class: 'dial-slider'}));
         volume.add_child(this._percent);
 
         const text = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, x_expand: true,
